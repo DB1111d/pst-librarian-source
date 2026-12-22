@@ -136,8 +136,8 @@ struct HelpView: View {
             para("The beta isn’t notarized by Apple yet. Open System Settings ▸ Privacy & Security, scroll down and click Open Anyway next to .pst Librarian. You only need to do this once.")
             question("Still stuck, or have an idea?")
             HStack(spacing: 0) {
-                Text("Send a message from the ").foregroundColor(theme.text2)
-                Link("contact form on the website", destination: URL(string: "https://db1111d.github.io/pst-librarian/#contact")!)
+                Text("Report it on the .pst Librarian ").foregroundColor(theme.text2)
+                Link("GitHub page", destination: URL(string: "https://github.com/DB1111d/pst-librarian/issues")!)
                     .foregroundColor(theme.accent)
                 Text(".").foregroundColor(theme.text2)
             }
