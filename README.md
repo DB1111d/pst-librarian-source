@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DB1111d/pst-librarian/releases/latest/download/PST-Librarian.zip"><strong>Download for Mac</strong></a>
+  <a href="https://github.com/DB1111d/pst-librarian-source/releases/latest/download/PST-Librarian.zip"><strong>Download for Mac</strong></a>
 </p>
 
 ---
@@ -30,7 +30,7 @@ Find any plugin in a keystroke, see all your saved settings, sort them into fold
 
 ## Install
 
-1. [Download the zip](https://github.com/DB1111d/pst-librarian/releases/latest/download/PST-Librarian.zip), open it, and drag **.pst Librarian** into your Applications folder.
+1. [Download the zip](https://github.com/DB1111d/pst-librarian-source/releases/latest/download/PST-Librarian.zip), open it, and drag **.pst Librarian** into your Applications folder.
 2. Open it. The first time, macOS may say it can't check the developer. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
 macOS 13 Ventura or newer · Apple Silicon Macs
