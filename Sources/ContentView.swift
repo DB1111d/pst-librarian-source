@@ -128,7 +128,7 @@ struct ContentView: View {
             guard let pid = store.activeTab, let name = pluginName else { return "No plugin open" }
             return "\(name) · \(store.count(pid)) settings · \(selected) selected"
         }()
-        let path = "~/Music/Audio Music Apps/Plug-In Settings" + (pluginName.map { "/" + $0 } ?? "")
+        let path = (store.rootURL.path as NSString).abbreviatingWithTildeInPath + (pluginName.map { "/" + $0 } ?? "")
         return HStack(spacing: 14) {
             Text(summary).lineLimit(1)
             if !store.lastTrashed.isEmpty {

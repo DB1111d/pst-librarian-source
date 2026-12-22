@@ -31,7 +31,9 @@ Find any plugin in a keystroke, see all your saved settings, sort them into fold
 ## Install
 
 1. [Download the zip](https://github.com/DB1111d/pst-librarian-source/releases/latest/download/PST-Librarian.zip), open it, and drag **.pst Librarian** into your Applications folder.
-2. Open it. The first time, macOS may say it can't check the developer. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+2. Double-click the app to open it. The first time, macOS says it can't verify the app. Close the warning with **Done** (or **Cancel** on older versions), not Move to Trash.
+3. Right after that, open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway**. The button only appears after you've tried to open the app, and it goes away after about an hour. If you don't see it, repeat step 2.
+4. Confirm with your Mac password. After that, the app opens normally.
 
 macOS 13 Ventura or newer · Apple Silicon Macs
 

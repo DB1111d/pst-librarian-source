@@ -90,7 +90,7 @@ struct HelpView: View {
 
         case .tabs:
             para("Each plugin you open gets its own tab, like a code editor, so you can keep several open and flip between them.")
-            steps(["⌘1 to ⌘9 jump to the first nine tabs.",
+            steps(["⌘1 to ⌘8 jump to the first eight tabs, and ⌘9 jumps to the last one.",
                    "⌘W closes the current tab.",
                    "Click a tab to switch to it."])
 
@@ -122,7 +122,8 @@ struct HelpView: View {
             shortcut("↑ ↓", "Move through the plugin matches")
             shortcut("Return", "Open the highlighted plugin, or save a rename")
             shortcut("Esc", "Close the plugin list, or cancel a rename")
-            shortcut("⌘1 – ⌘9", "Switch to tab 1 to 9")
+            shortcut("⌘1 – ⌘8", "Switch to tab 1 to 8")
+            shortcut("⌘9", "Switch to the last tab")
             shortcut("⌘W", "Close the current tab")
             shortcut("⌘R", "Refresh the list")
             shortcut("⌘?", "Open this Help")
