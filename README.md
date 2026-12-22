@@ -1,6 +1,6 @@
 ![.pst Librarian](Resources/Logo.png)
 
-# .pst Librarian — test build 0.14
+# .pst Librarian — test build 0.15
 
 Browse, star, rename, file and clean up your Logic Pro / GarageBand plugin settings.
 

@@ -137,7 +137,7 @@ struct HelpView: View {
             question("Still stuck, or have an idea?")
             HStack(spacing: 0) {
                 Text("Send a message from the ").foregroundColor(theme.text2)
-                Link("contact form on the website", destination: URL(string: "https://db1111d.github.io/pst-librarian-site/#contact")!)
+                Link("contact form on the website", destination: URL(string: "https://db1111d.github.io/pst-librarian/#contact")!)
                     .foregroundColor(theme.accent)
                 Text(".").foregroundColor(theme.text2)
             }
