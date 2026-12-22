@@ -1,52 +1,44 @@
-![.pst Librarian](Resources/Logo.png)
+<p align="center">
+  <img src="images/logo.png" alt=".pst Librarian" width="260">
+</p>
 
-# .pst Librarian — test build 0.15
+<p align="center">
+  <strong>Every plugin setting you've saved, in one tidy place.</strong><br>
+  A Mac app for Logic Pro and GarageBand.
+</p>
 
-Browse, star, rename, file and clean up your Logic Pro / GarageBand plugin settings.
+<p align="center">
+  <a href="https://github.com/DB1111d/pst-librarian/releases/latest/download/PST-Librarian.zip"><strong>Download for Mac</strong></a>
+</p>
 
-## Build and run (one time, about a minute)
+---
 
-1. Unzip this folder somewhere, for example your Desktop.
-2. Open **Terminal** and type `cd ` (with a space), drag the unzipped `pst-librarian` folder onto the Terminal window, then press Return.
-3. Run:
+Find any plugin in a keystroke, see all your saved settings, sort them into folders, and clear out old versions you never got around to deleting.
 
-   ```
-   bash build.sh
-   ```
+![.pst Librarian in Light mode](images/screenshot-light.png)
 
-   - If it says the developer tools aren't installed, run `xcode-select --install`, click **Install**, wait for it to finish, then run `bash build.sh` again.
-4. The app opens by itself. It's saved as `build/PST Librarian.app`. Drag it to Applications if you want to keep it.
+![.pst Librarian in Dark mode](images/screenshot-dark.png)
 
-Because you built it on your own Mac, it opens without the "unidentified developer" warning.
+## What it does
 
-## What it reads
+- **Jump to any plugin.** Press ⌘P and type a few letters. “chv” finds ChromaVerb.
+- **Tabs, like a code editor.** Keep several plugins open. ⌘1–9 to switch, ⌘W to close.
+- **Folders Logic & GarageBand understand.** Sort settings into folders like ~/Dan or ~/Live. They show up as submenus in Logic and GarageBand.
+- **Rename and clean up.** Double-click to rename. Tick the old “1a, 1b” versions and move them to the Trash in one go.
+- **Starred and recent.** Star your go-to plugins and see the last five you saved settings for, right at the top.
+- **Safe by design.** It only renames, moves, or sends to the Trash, with Undo. Nothing is ever permanently deleted.
 
-- `~/Music/Audio Music Apps/Plug-In Settings` — one folder per plugin, `.pst` files and subfolders inside.
-- Installed Audio Units (`/Library/Audio/Plug-Ins/Components` and the one in your user Library) — that's how it tells Native from Third-party and knows each maker. Nothing is guessed.
-- If your settings live somewhere else: **Go ▸ Choose Settings Folder…**
+## Install
 
-## What it changes
+1. [Download the zip](https://github.com/DB1111d/pst-librarian/releases/latest/download/PST-Librarian.zip), open it, and drag **.pst Librarian** into your Applications folder.
+2. Open it. The first time, macOS may say it can't check the developer. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
-Only ever: rename a preset, move it into a folder, create a folder, or move it to the **Trash** (with Undo in the status bar). It never permanently deletes anything.
+Free during beta · macOS 13 Ventura or newer · Apple Silicon Macs
 
-Starred plugins and open tabs are stored by the app on this Mac only. Logic doesn't see stars. Star a plugin with the ☆ next to its name, or right-click it in the sidebar.
+## License
 
-## Shortcuts
+Free to use. You may not redistribute, sell or publish copies of the app or its code. See [LICENSE](LICENSE).
 
-| Keys | Action |
-| --- | --- |
-| ⌘P | Go to plugin (type loosely, ↑ ↓ to move, Return to open, Esc to close) |
-| ⌘W | Close the current tab |
-| ⌘1 – ⌘8 | Jump to tab 1–8 |
-| ⌘9 | Jump to the last tab |
-| ⌘R | Refresh |
-| Double-click a name | Rename (Return saves, Esc cancels) |
-| Right-click a folder heading | New Subfolder…, Reveal in Finder |
+---
 
-## Known limits in this test build
-
-- Native lists Apple's Logic plugins from a list built into the app (the GarageBand set if Logic isn't installed), plus anything else found with saved settings. Third-party shows every installed Audio Unit.
-- Older Logic 9 locations, `.aupreset` files and plugins with their own preset systems (Serum, Kontakt…) aren't included yet.
-- Alchemy keeps its presets in a database, so it may show few or no `.pst` files.
-
-Not affiliated with Apple or Sublime HQ. Logic Pro and GarageBand are trademarks of Apple Inc.
+Not affiliated with Apple. Logic Pro and GarageBand are trademarks of Apple Inc.
