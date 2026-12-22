@@ -33,7 +33,7 @@ Find any plugin in a keystroke, see all your saved settings, sort them into fold
 1. [Download the zip](https://github.com/DB1111d/pst-librarian/releases/latest/download/PST-Librarian.zip), open it, and drag **.pst Librarian** into your Applications folder.
 2. Open it. The first time, macOS may say it can't check the developer. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
-Free during beta · macOS 13 Ventura or newer · Apple Silicon Macs
+macOS 13 Ventura or newer · Apple Silicon Macs
 
 ## License
 
