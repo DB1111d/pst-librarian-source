@@ -79,13 +79,16 @@ struct HelpView: View {
             code("~/Music/Audio Music Apps/Plug-In Settings")
             para(".pst Librarian reads that folder and shows every plugin on the left, even ones you haven’t saved a setting for yet. Pick a plugin to see all its saved settings on the right.")
             para("The label at the top right shows which apps were found: Logic Pro, GarageBand, or both. They share the same settings, so anything you tidy here shows up in both.")
-            tip("If your settings live somewhere else, choose Go ▸ Choose Settings Folder… and pick that folder.")
+            tip("If your settings live somewhere else, choose Go ▸ Choose Settings Folder… and pick that folder. The bottom bar always shows the folder in use.")
 
         case .find:
             para("Press ⌘P (or click the search box at the top) and type a few letters of a plugin’s name. You don’t need the whole word: “chv” finds ChromaVerb.")
+            para("Search looks in one list at a time: Starred, Recently saved, Native or Third-party. The dropdown at the left of the search box shows which one, and the same tab is highlighted in color in the sidebar. To search another list, pick it in the dropdown or click its tab.")
+            para("The first time you open the app, it searches Native. After that, it opens on the list you used last.")
             steps(["Use ↑ and ↓ to move through the matches.",
                    "Press Return to open the highlighted plugin.",
                    "Press Esc to close the list."])
+            tip("Can’t find a plugin? It may be in another list. Third-party plugins don’t show up while you’re searching Native, for example.")
             para("You can also browse the sidebar. Its Native tab lists Apple’s own plugins and the Third-party tab lists the rest. The small arrow beside each pair of tabs collapses or expands that list.")
 
         case .tabs:
@@ -118,7 +121,7 @@ struct HelpView: View {
                    "Later on, you can still put them back from the Trash in Finder."])
 
         case .shortcuts:
-            shortcut("⌘P", "Go to a plugin")
+            shortcut("⌘P", "Search the list in focus")
             shortcut("↑ ↓", "Move through the plugin matches")
             shortcut("Return", "Open the highlighted plugin, or save a rename")
             shortcut("Esc", "Close the plugin list, or cancel a rename")
@@ -134,7 +137,7 @@ struct HelpView: View {
             question("Reveal in Finder or New Folder shows a message instead.")
             para("That plugin has no settings folder yet. Logic and GarageBand create it the first time you save one of your own settings for that plugin.")
             question("macOS won’t open the app the first time.")
-            para("The beta isn’t notarized by Apple yet. Open System Settings ▸ Privacy & Security, scroll down and click Open Anyway next to .pst Librarian. You only need to do this once.")
+            para("The beta isn’t notarized by Apple yet. Try to open the app once and close the warning. Then open System Settings ▸ Privacy & Security, scroll down to Security and click Open Anyway. The button goes away after about an hour; if it’s gone, try opening the app again. You only need to do this once.")
             question("Still stuck, or have an idea?")
             HStack(spacing: 0) {
                 Text("Report it on the .pst Librarian ").foregroundColor(theme.text2)

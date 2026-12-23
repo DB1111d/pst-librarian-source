@@ -12,7 +12,7 @@ struct GotoDropdown: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if matches.isEmpty {
-                        Text("No plugin matches “\(store.query)”")
+                        Text("No match for “\(store.query)” in \(store.focusedList.title)")
                             .font(theme.font(13))
                             .foregroundColor(theme.muted)
                             .frame(maxWidth: .infinity, minHeight: rowHeight, alignment: .leading)

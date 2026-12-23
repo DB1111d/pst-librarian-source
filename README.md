@@ -13,7 +13,7 @@
 
 ---
 
-Find any plugin in a keystroke, see all your saved settings, sort them into folders, and clear out old versions you never got around to deleting.
+Find a plugin in a few keystrokes, see all your saved settings, sort them into folders, and clear out old versions you never got around to deleting.
 
 ![.pst Librarian in Light mode](images/screenshot-light.png)
 
@@ -21,7 +21,7 @@ Find any plugin in a keystroke, see all your saved settings, sort them into fold
 
 ## What it does
 
-- **Jump to any plugin.** Press ⌘P and type a few letters. “chv” finds ChromaVerb.
+- **Find a plugin fast.** Pick a list (Starred, Recently saved, Native or Third-party), press ⌘P and type a few letters. “chv” finds ChromaVerb.
 - **Tabs, like a code editor.** Keep several plugins open. ⌘1–9 to switch, ⌘W to close.
 - **Folders Logic & GarageBand understand.** Sort settings into folders like ~/Dan or ~/Live. They show up as submenus in Logic and GarageBand.
 - **Rename and clean up.** Double-click to rename. Tick the old “1a, 1b” versions and move them to the Trash in one go.

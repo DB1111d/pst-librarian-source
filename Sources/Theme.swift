@@ -24,7 +24,8 @@ struct Theme {
     let text2: Color
     let muted: Color
     let accent: Color        // links / plugin name
-    let highlight: Color     // active tab and selection edge
+    let highlight: Color     // active tab, selection edge and the sidebar tab in focus
+    let onHighlight: Color   // text on top of highlight
     let gold: Color          // counts and dates
     let purple: Color
     let danger: Color
@@ -49,7 +50,7 @@ struct Theme {
         control: Color(hex: 0xc9cdd2), rowLine: Color(hex: 0xe4e6e9), hover: Color(hex: 0xf1f3f5),
         active: Color(hex: 0xdde3ea), selectedRow: Color(hex: 0xe6f0fa),
         text: Color(hex: 0x2b2f33), text2: Color(hex: 0x4f555b), muted: Color(hex: 0x6b7178),
-        accent: Color(hex: 0x1d6fb8), highlight: Color(hex: 0x3d7a12), gold: Color(hex: 0x8a6200),
+        accent: Color(hex: 0x1d6fb8), highlight: Color(hex: 0x3d7a12), onHighlight: Color(hex: 0xffffff), gold: Color(hex: 0x8a6200),
         purple: Color(hex: 0x7a3fc4), danger: Color(hex: 0xc2185b),
         pill: Color(hex: 0xe1e4e8), pillOn: Color(hex: 0xffffff), folderHeader: Color(hex: 0xf3f5f7),
         newRow: Color(hex: 0xeef7e6), newBadge: Color(hex: 0x3d7a12), zero: Color(hex: 0x80868d),
@@ -62,7 +63,7 @@ struct Theme {
         control: Color(hex: 0x4a4a4a), rowLine: Color(hex: 0x363636), hover: Color(hex: 0x333333),
         active: Color(hex: 0x3a4658), selectedRow: Color(hex: 0x2f3c50),
         text: Color(hex: 0xe8e8e8), text2: Color(hex: 0xc4c4c4), muted: Color(hex: 0xa3a3a3),
-        accent: Color(hex: 0x6cb2ff), highlight: Color(hex: 0x6cb2ff), gold: Color(hex: 0xe3c15a),
+        accent: Color(hex: 0x6cb2ff), highlight: Color(hex: 0x6cb2ff), onHighlight: Color(hex: 0x10202f), gold: Color(hex: 0xe3c15a),
         purple: Color(hex: 0xc79bff), danger: Color(hex: 0xff7b98),
         pill: Color(hex: 0x161616), pillOn: Color(hex: 0x3c3c3c), folderHeader: Color(hex: 0x303030),
         newRow: Color(hex: 0x26381f), newBadge: Color(hex: 0x3f8f2c), zero: Color(hex: 0x8c8c8c),
