@@ -31,6 +31,11 @@ final class LibraryStore: ObservableObject {
     @Published var quickCollapsed = false
     @Published var libCollapsed = false
 
+    /// The sidebar list in focus, which is also the one search looks in. Native the first time the app is opened.
+    @Published private(set) var focusedList: PluginList = .native {
+        didSet { UserDefaults.standard.set(focusedList.rawValue, forKey: "focusedList") }
+    }
+
     // Goto Anything
     @Published var query = "" {
         didSet {
@@ -72,8 +77,11 @@ final class LibraryStore: ObservableObject {
         hasGarageBand = fm.fileExists(atPath: "/Applications/GarageBand.app")
         appsLabel = Self.detectApps()
         starredPlugins = Set(UserDefaults.standard.stringArray(forKey: "starredPlugins") ?? [])
+        // Read both before setting either: setting `tabs` saves the tab state, which would clear the saved active tab
+        let savedTab = UserDefaults.standard.string(forKey: "activeTab")
         tabs = UserDefaults.standard.stringArray(forKey: "tabs") ?? []
-        activeTab = UserDefaults.standard.string(forKey: "activeTab")
+        activeTab = savedTab
+        focus(on: UserDefaults.standard.string(forKey: "focusedList").flatMap { PluginList(rawValue: $0) } ?? .native)
         scan()
         startWatching()
     }
@@ -304,6 +312,10 @@ final class LibraryStore: ObservableObject {
         if let p = plugin(pid) {
             libTab = p.isThirdParty ? 1 : 0
             libCollapsed = false
+            // Keep the focus on the list that's showing if it was on Native or Third-party
+            if focusedList == .native || focusedList == .thirdParty {
+                focusedList = p.isThirdParty ? .thirdParty : .native
+            }
         }
         statusNote = nil
     }
@@ -333,8 +345,39 @@ final class LibraryStore: ObservableObject {
 
     // MARK: - Goto Anything
 
+    /// Puts a sidebar list in focus and shows its tab.
+    func focus(on list: PluginList) {
+        focusedList = list
+        gotoIndex = 0
+        switch list {
+        case .starred: quickTab = 0
+        case .recent: quickTab = 1
+        case .native: libTab = 0
+        case .thirdParty: libTab = 1
+        }
+    }
+
+    /// Picked from the search bar's dropdown: also unfolds the list and goes back to typing.
+    func searchIn(_ list: PluginList) {
+        focus(on: list)
+        if list == .starred || list == .recent { quickCollapsed = false } else { libCollapsed = false }
+        gotoOpen = !query.isEmpty
+        requestSearchFocus()
+    }
+
+    private var searchablePlugins: [Plugin] {
+        switch focusedList {
+        case .starred: return plugins.filter { starredPlugins.contains($0.id) }
+        case .recent:
+            let recent = Set(recentItems.map { $0.id })
+            return plugins.filter { recent.contains($0.id) }
+        case .native: return plugins.filter { !$0.isThirdParty }
+        case .thirdParty: return plugins.filter { $0.isThirdParty }
+        }
+    }
+
     var gotoMatches: [GotoItem] {
-        plugins.compactMap { p in fuzzyMatch(p.name, query).map { GotoItem(plugin: p, match: $0) } }
+        searchablePlugins.compactMap { p in fuzzyMatch(p.name, query).map { GotoItem(plugin: p, match: $0) } }
             .sorted { a, b in
                 if a.match.score != b.match.score { return a.match.score > b.match.score }
                 return a.plugin.name.localizedStandardCompare(b.plugin.name) == .orderedAscending

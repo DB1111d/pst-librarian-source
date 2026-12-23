@@ -13,7 +13,7 @@
 
 ---
 
-Find any plugin in a keystroke, see all your saved settings, sort them into folders, and clear out old versions you never got around to deleting.
+Find a plugin in a few keystrokes, see all your saved settings, sort them into folders, and clear out old versions you never got around to deleting.
 
 ![.pst Librarian in Light mode](images/screenshot-light.png)
 
@@ -21,7 +21,7 @@ Find any plugin in a keystroke, see all your saved settings, sort them into fold
 
 ## What it does
 
-- **Jump to any plugin.** Press ⌘P and type a few letters. “chv” finds ChromaVerb.
+- **Find a plugin fast.** Pick a list (Starred, Recently saved, Native or Third-party), press ⌘P and type a few letters. “chv” finds ChromaVerb.
 - **Tabs, like a code editor.** Keep several plugins open. ⌘1–9 to switch, ⌘W to close.
 - **Folders Logic & GarageBand understand.** Sort settings into folders like ~/Dan or ~/Live. They show up as submenus in Logic and GarageBand.
 - **Rename and clean up.** Double-click to rename. Tick the old “1a, 1b” versions and move them to the Trash in one go.
@@ -31,7 +31,9 @@ Find any plugin in a keystroke, see all your saved settings, sort them into fold
 ## Install
 
 1. [Download the zip](https://github.com/DB1111d/pst-librarian-source/releases/latest/download/PST-Librarian.zip), open it, and drag **.pst Librarian** into your Applications folder.
-2. Open it. The first time, macOS may say it can't check the developer. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+2. Double-click the app to open it. The first time, macOS says it can't verify the app. Close the warning with **Done** (or **Cancel** on older versions), not Move to Trash.
+3. Right after that, open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway**. The button only appears after you've tried to open the app, and it goes away after about an hour. If you don't see it, repeat step 2.
+4. Confirm with your Mac password. After that, the app opens normally.
 
 macOS 13 Ventura or newer · Apple Silicon Macs
 

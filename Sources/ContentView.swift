@@ -65,28 +65,31 @@ struct ContentView: View {
 
             Spacer(minLength: 0)
 
-            HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundColor(theme.highlight)
-                TextField("Go to plugin…", text: $store.query)
-                    .textFieldStyle(.plain)
-                    .font(theme.font(13))
-                    .foregroundColor(theme.text)
-                    .focused($searchFocused)
-                    .onSubmit {
-                        store.openGotoSelection()
-                        searchFocused = false
-                    }
-                Text("⌘P")
-                    .font(.system(size: 11))
-                    .foregroundColor(theme.muted)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(theme.control))
+            HStack(spacing: 0) {
+                searchListMenu
+                Rectangle().fill(theme.control).frame(width: 1)
+                HStack(spacing: 10) {
+                    TextField(store.focusedList.searchPrompt, text: $store.query)
+                        .textFieldStyle(.plain)
+                        .font(theme.font(13))
+                        .foregroundColor(theme.text)
+                        .focused($searchFocused)
+                        .onSubmit {
+                            store.openGotoSelection()
+                            searchFocused = false
+                        }
+                    Text("⌘P")
+                        .font(.system(size: 11))
+                        .foregroundColor(theme.muted)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(theme.control))
+                }
+                .padding(.horizontal, 12)
             }
-            .padding(.horizontal, 12)
             .frame(height: 34)
-            .background(RoundedRectangle(cornerRadius: 6).fill(theme.window))
+            .background(theme.window)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
             .overlay(RoundedRectangle(cornerRadius: 6)
                 .stroke(searchFocused ? theme.accent : theme.control, lineWidth: 1))
             .frame(maxWidth: 640)
@@ -120,6 +123,37 @@ struct ContentView: View {
         .background(theme.chrome)
     }
 
+    /// Left end of the search bar: which sidebar list is being searched.
+    private var searchListMenu: some View {
+        Menu {
+            Picker("Search in", selection: Binding(get: { store.focusedList }, set: { store.searchIn($0) })) {
+                ForEach(PluginList.allCases) { list in
+                    Text(list.title).tag(list)
+                }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        } label: {
+            HStack(spacing: 8) {
+                Text(store.focusedList.title)
+                    .font(theme.font(13, .medium))
+                    .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 9, weight: .bold))
+            }
+            .foregroundColor(theme.highlight)
+            .padding(.horizontal, 12)
+            .frame(maxHeight: .infinity)
+            .background(theme.chrome)
+            .contentShape(Rectangle())
+        }
+        .menuStyle(.button)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        .fixedSize(horizontal: true, vertical: false)
+        .help("Choose which list to search")
+    }
+
     private var statusBar: some View {
         let pluginName = store.activeTab.flatMap { store.plugin($0)?.name }
         let selected = store.activeTab.map { store.selection[$0]?.count ?? 0 } ?? 0
@@ -128,7 +162,7 @@ struct ContentView: View {
             guard let pid = store.activeTab, let name = pluginName else { return "No plugin open" }
             return "\(name) · \(store.count(pid)) settings · \(selected) selected"
         }()
-        let path = "~/Music/Audio Music Apps/Plug-In Settings" + (pluginName.map { "/" + $0 } ?? "")
+        let path = (store.rootURL.path as NSString).abbreviatingWithTildeInPath + (pluginName.map { "/" + $0 } ?? "")
         return HStack(spacing: 14) {
             Text(summary).lineLimit(1)
             if !store.lastTrashed.isEmpty {

@@ -30,6 +30,23 @@ struct SidebarItem: Identifiable {
     let tip: String
 }
 
+/// The four plugin lists in the sidebar. Search looks only in the one in focus.
+enum PluginList: String, CaseIterable, Identifiable {
+    case starred, recent, native, thirdParty
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .starred: return "Starred"
+        case .recent: return "Recently saved"
+        case .native: return "Native"
+        case .thirdParty: return "Third-party"
+        }
+    }
+
+    var searchPrompt: String { "Search \(title.lowercased()) plugins…" }
+}
+
 struct TrashedItem {
     let original: URL
     let trashed: URL

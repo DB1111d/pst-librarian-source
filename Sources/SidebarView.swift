@@ -7,7 +7,7 @@ struct SidebarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            tabRow(["★ Starred", "Recently saved"], selection: $store.quickTab, collapsed: $store.quickCollapsed)
+            tabRow([.starred, .recent], selected: store.quickTab, collapsed: $store.quickCollapsed)
             if !store.quickCollapsed {
                 list(store.quickTab == 0 ? store.starredItems : store.recentItems,
                      maxRows: 7,
@@ -16,7 +16,7 @@ struct SidebarView: View {
             Rectangle().fill(theme.border).frame(height: 1)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 10)
-            tabRow(["Native", "Third-party"], selection: $store.libTab, collapsed: $store.libCollapsed)
+            tabRow([.native, .thirdParty], selected: store.libTab, collapsed: $store.libCollapsed)
             if !store.libCollapsed {
                 list(store.libTab == 0 ? store.nativeItems : store.thirdPartyItems,
                      maxRows: nil,
@@ -29,19 +29,20 @@ struct SidebarView: View {
         .background(theme.chrome)
     }
 
-    private func tabRow(_ titles: [String], selection: Binding<Int>, collapsed: Binding<Bool>) -> some View {
+    private func tabRow(_ lists: [PluginList], selected: Int, collapsed: Binding<Bool>) -> some View {
         HStack(spacing: 6) {
             HStack(spacing: 2) {
-                ForEach(titles.indices, id: \.self) { i in
-                    let on = selection.wrappedValue == i
-                    Button { selection.wrappedValue = i } label: {
-                        Text(titles[i])
-                            .font(theme.font(12))
-                            .foregroundColor(on ? theme.text : theme.text2)
+                ForEach(lists) { item in
+                    let on = lists[selected] == item
+                    let focused = store.focusedList == item
+                    Button { store.focus(on: item) } label: {
+                        Text(item == .starred ? "★ Starred" : item.title)
+                            .font(theme.font(12, focused ? .semibold : .regular))
+                            .foregroundColor(focused ? theme.onHighlight : (on ? theme.text : theme.text2))
                             .lineLimit(1)
                             .frame(maxWidth: .infinity, minHeight: 28)
                             .background(RoundedRectangle(cornerRadius: 4)
-                                .fill(on ? theme.pillOn : Color.clear)
+                                .fill(focused ? theme.highlight : (on ? theme.pillOn : Color.clear))
                                 .shadow(color: .black.opacity(on ? 0.12 : 0), radius: 1, y: 1))
                             .contentShape(Rectangle())
                     }
